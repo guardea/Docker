@@ -1,0 +1,5 @@
+.env
+*.log
+*.sql
+db_data/
+mysql_data/

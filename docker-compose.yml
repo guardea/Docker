@@ -1,0 +1,47 @@
+services:
+  sito1:
+    image: apache_es:5.1_v2
+    container_name: sito1
+    ports:
+      - "80:80"
+    volumes:
+      - ./site1:/var/www/html
+    command: /usr/sbin/apache2ctl -D FOREGROUND
+
+  sito2:
+    image: apache_es:5.1_v2
+    container_name: sito2
+    ports:
+      - "81:80"
+    volumes:
+      - ./site2:/var/www/html
+    command: /usr/sbin/apache2ctl -D FOREGROUND
+
+  db:
+    image: mysql:8.0
+    container_name: db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sito_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "82:80"
+
+volumes:
+  db_data:
